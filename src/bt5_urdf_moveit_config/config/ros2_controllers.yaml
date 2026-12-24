@@ -1,0 +1,32 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+    arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+arm_controller:
+  ros__parameters:
+    joints:
+      - joint1
+      - joint2
+      - joint3
+      - joint4
+      - joint5
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+    allow_partial_joints_goal: true
+    open_loop_control: false
+    allow_integration_in_goal_trajectories: true
+    constraints:
+      stopped_velocity_tolerance: 0.05
+      goal_time: 3.0
+      joint1: { trajectory: 1.0, goal: 0.05 }
+      joint2: { trajectory: 1.0, goal: 0.05 }
+      joint3: { trajectory: 1.0, goal: 0.05 }
+      joint4: { trajectory: 1.0, goal: 0.05 }
+      joint5: { trajectory: 1.0, goal: 0.05 }
